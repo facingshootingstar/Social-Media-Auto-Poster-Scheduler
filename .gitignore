@@ -1,0 +1,48 @@
+# ─── Environment & Secrets ─────────────────────────
+.env
+.env.local
+.env.production
+
+# ─── Python ────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+
+# ─── Virtual Environment ──────────────────────────
+venv/
+env/
+.venv/
+
+# ─── IDE ───────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ─── Credentials (NEVER commit) ───────────────────
+credentials/*.json
+credentials/*.p12
+credentials/*.pem
+
+# ─── Session files ─────────────────────────────────
+credentials/ig_session.json
+
+# ─── Logs ──────────────────────────────────────────
+logs/*.log
+
+# ─── Data (keep structure, ignore runtime data) ───
+data/post_history.json
+data/media/*
+!data/media/.gitkeep
+!data/sample_posts.csv
+
+# ─── OS ───────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

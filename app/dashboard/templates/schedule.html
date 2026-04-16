@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Schedule{% endblock %}
+{% block page_title %}📅 Scheduled Posts{% endblock %}
+
+{% block content %}
+<!-- Pending Posts -->
+<section class="card">
+    <div class="card-header">
+        <h2 class="card-title">⏳ Pending / Scheduled</h2>
+        <span class="badge">{{ scheduled|length }} post(s)</span>
+    </div>
+
+    {% if scheduled %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Content</th>
+                <th>Platforms</th>
+                <th>Scheduled Time</th>
+                <th>Image</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for post in scheduled %}
+            <tr>
+                <td class="dim">{{ post.id }}</td>
+                <td>{{ post.content[:50] }}{% if post.content|length > 50 %}...{% endif %}</td>
+                <td>
+                    {% for p in post.platforms %}
+                    <span class="badge badge-{{ p }}">{{ p }}</span>
+                    {% endfor %}
+                </td>
+                <td>{{ post.scheduled_time or 'Immediate' }}</td>
+                <td>{{ '📷' if post.image_path else '—' }}</td>
+                <td><span class="badge badge-pending">{{ post.status }}</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>No pending posts. Add content to your CSV or Google Sheet to schedule.</p>
+    </div>
+    {% endif %}
+</section>
+
+<!-- Completed Posts -->
+<section class="card">
+    <div class="card-header">
+        <h2 class="card-title">✅ Completed</h2>
+        <span class="badge">{{ completed|length }} post(s)</span>
+    </div>
+
+    {% if completed %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Content</th>
+                <th>Platforms</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for post in completed %}
+            <tr class="row-success">
+                <td class="dim">{{ post.id }}</td>
+                <td>{{ post.content[:60] }}{% if post.content|length > 60 %}...{% endif %}</td>
+                <td>
+                    {% for p in post.platforms %}
+                    <span class="badge badge-{{ p }}">{{ p }}</span>
+                    {% endfor %}
+                </td>
+                <td><span class="badge badge-success">posted</span></td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>No completed posts yet.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

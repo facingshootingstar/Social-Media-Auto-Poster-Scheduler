@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Post History{% endblock %}
+{% block page_title %}📜 Post History{% endblock %}
+
+{% block content %}
+<section class="card">
+    <div class="card-header">
+        <h2 class="card-title">All Posts</h2>
+        <span class="badge">{{ total }} total</span>
+    </div>
+
+    {% if records %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Timestamp</th>
+                <th>Platform</th>
+                <th>Content</th>
+                <th>Status</th>
+                <th>Post ID</th>
+                <th>Error</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in records %}
+            <tr class="{{ 'row-success' if record.success else 'row-error' }}">
+                <td class="dim">{{ record.timestamp[:19] }}</td>
+                <td>
+                    <span class="badge badge-{{ record.platform }}">{{ record.platform }}</span>
+                </td>
+                <td>{{ record.content[:50] }}{% if record.content|length > 50 %}...{% endif %}</td>
+                <td>
+                    {% if record.success %}
+                        <span class="badge badge-success">✅ Success</span>
+                    {% else %}
+                        <span class="badge badge-error">❌ Failed</span>
+                    {% endif %}
+                </td>
+                <td class="dim">{{ record.post_id or '—' }}</td>
+                <td class="dim error-text">{{ record.error or '—' }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <!-- Pagination -->
+    <div class="pagination">
+        {% if page > 1 %}
+        <a href="?page={{ page - 1 }}" class="btn btn-secondary">← Previous</a>
+        {% endif %}
+        <span class="page-info">Page {{ page }}</span>
+        {% if records|length == 25 %}
+        <a href="?page={{ page + 1 }}" class="btn btn-secondary">Next →</a>
+        {% endif %}
+    </div>
+
+    {% else %}
+    <div class="empty-state">
+        <p>No post history found.</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

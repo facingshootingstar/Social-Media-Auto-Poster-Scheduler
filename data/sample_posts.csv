@@ -1,0 +1,9 @@
+id,content,platforms,scheduled_time,image_path,hashtags,status,link
+1,🚀 Excited to share our latest project update! Building something incredible with Python automation.,twitter,2026-04-16 09:00:00,,#Python #Automation #Tech,pending,
+2,Just published a new article on social media automation best practices. Check it out!,linkedin,2026-04-16 10:30:00,,#SocialMedia #Marketing #ContentStrategy,pending,https://example.com/article
+3,Behind the scenes of our development process 📸,instagram,2026-04-16 12:00:00,data/media/sample.jpg,#BehindTheScenes #Development #Coding,pending,
+4,Thread: 5 tips for effective social media scheduling. Let's dive in 🧵,twitter,2026-04-16 14:00:00,,#SocialMediaTips #MarketingStrategy,pending,
+5,Proud to announce our open-source social media automation tool! Built with Python and ❤️,"twitter,linkedin",2026-04-17 09:00:00,,#OpenSource #Python #Automation,scheduled,https://github.com/example/autoposter
+6,Weekly tech roundup: The best automation tools we discovered this week.,linkedin,2026-04-17 11:00:00,,#TechRoundup #Automation #Productivity,pending,
+7,New feature release! 🎉 Our scheduler now supports multi-platform posting.,"twitter,linkedin,instagram",2026-04-18 10:00:00,,#FeatureRelease #SocialMedia,scheduled,
+8,Monday motivation: Automate the repetitive so you can focus on the creative. 💡,twitter,2026-04-19 08:00:00,,#Motivation #Automation,pending,

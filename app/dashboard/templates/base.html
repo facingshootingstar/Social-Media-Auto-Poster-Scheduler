@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Dashboard{% endblock %} — Auto Poster</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('dashboard.static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">📱</span>
+            <span class="brand-text">Auto Poster</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/" class="{% if request.path == '/' %}active{% endif %}">
+                <span class="nav-icon">📊</span> Dashboard
+            </a></li>
+            <li><a href="/schedule" class="{% if request.path == '/schedule' %}active{% endif %}">
+                <span class="nav-icon">📅</span> Schedule
+            </a></li>
+            <li><a href="/history" class="{% if request.path == '/history' %}active{% endif %}">
+                <span class="nav-icon">📜</span> History
+            </a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <p>v1.0.0</p>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <header class="top-bar">
+            <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+            <div class="header-actions">
+                <span class="status-indicator online"></span>
+                <span>System Active</span>
+            </div>
+        </header>
+
+        <div class="content-area">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <script src="{{ url_for('dashboard.static', filename='js/main.js') }}"></script>
+</body>
+</html>

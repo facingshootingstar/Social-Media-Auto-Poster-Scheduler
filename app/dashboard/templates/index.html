@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}📊 Dashboard Overview{% endblock %}
+
+{% block content %}
+<!-- Stats Cards -->
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon blue">📤</div>
+        <div class="stat-info">
+            <h3>{{ stats.total_posts }}</h3>
+            <p>Total Posts</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon green">✅</div>
+        <div class="stat-info">
+            <h3>{{ stats.successful }}</h3>
+            <p>Successful</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon red">❌</div>
+        <div class="stat-info">
+            <h3>{{ stats.failed }}</h3>
+            <p>Failed</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon purple">📈</div>
+        <div class="stat-info">
+            <h3>{{ stats.success_rate }}%</h3>
+            <p>Success Rate</p>
+        </div>
+    </div>
+</div>
+
+<!-- Platform Status -->
+<section class="card">
+    <h2 class="card-title">🔗 Platform Connections</h2>
+    <div class="platform-grid">
+        {% for platform, connected in platform_status.items() %}
+        <div class="platform-card {{ 'connected' if connected else 'disconnected' }}">
+            <span class="platform-name">
+                {% if platform == 'twitter' %}𝕏 Twitter{% endif %}
+                {% if platform == 'linkedin' %}💼 LinkedIn{% endif %}
+                {% if platform == 'instagram' %}📷 Instagram{% endif %}
+                {% if platform == 'google_sheets' %}📊 Google Sheets{% endif %}
+            </span>
+            <span class="platform-status">
+                {{ '🟢 Connected' if connected else '🔴 Not Configured' }}
+            </span>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- Recent Activity -->
+<section class="card">
+    <h2 class="card-title">🕐 Recent Activity</h2>
+    {% if recent_posts %}
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Platform</th>
+                <th>Content</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for post in recent_posts %}
+            <tr>
+                <td class="dim">{{ post.timestamp[:19] }}</td>
+                <td>
+                    <span class="badge badge-{{ post.platform }}">{{ post.platform }}</span>
+                </td>
+                <td>{{ post.content[:60] }}{% if post.content|length > 60 %}...{% endif %}</td>
+                <td>
+                    {% if post.success %}
+                        <span class="badge badge-success">✅ Success</span>
+                    {% else %}
+                        <span class="badge badge-error">❌ Failed</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <div class="empty-state">
+        <p>No posts yet. Start by adding content to your CSV or Google Sheet!</p>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
